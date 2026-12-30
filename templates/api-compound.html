@@ -1,0 +1,20 @@
+$[pp := "generated/api-pages/" + page.name + ".json"]$[d := inject(pp)]<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$[html_escape(d.name)] · $[html_escape(d.kind)] · OpenUSD C++ API</title>
+<meta name="description" content="OpenUSD C++ API reference: $[attr_escape(d.name)]">
+<meta name="generator" content="Nift">
+<link rel="stylesheet" href="/api/doxygen-awesome.css">
+<link rel="stylesheet" href="/api/api.css">
+</head>
+<body>
+<header class="api-top"><div class="api-top-inner"><a class="api-brand" href="/index.html">OpenUSD</a><span>$[html_escape(d.kind)]</span><nav class="api-links" aria-label="API sections"><a href="/api/annotated.html">Classes</a><a href="/api/namespaces.html">Namespaces</a><a href="/api/files.html">Files</a><a href="/api/modules.html">Modules</a><a href="/api/pages.html">Pages</a><a href="/api/hierarchy.html">Hierarchy</a><a href="/index.html">Guides</a></nav><button class="api-search-open" type="button" data-search-open>Search <kbd>/</kbd></button></div></header>
+<main class="api-main">
+$[d.html]
+</main>
+<div class="nift-search-dialog" id="search-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="nift-search-panel"><div class="nift-search-head"><h2 id="search-title">Search OpenUSD</h2><button class="clean-btn" type="button" data-search-close aria-label="Close search">×</button></div><input id="search-input" class="nift-search-input" type="search" placeholder="Search documentation..." autocomplete="off" aria-label="Search documentation"><div id="search-results" class="nift-search-results"></div><p id="search-status" class="nift-search-status" aria-live="polite"></p></div></div>
+<script src="/api/api-app.js" defer></script>
+<div hidden aria-hidden="true">@content</div>
+</body>
+</html>

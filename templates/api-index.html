@@ -1,0 +1,27 @@
+$[mp := "generated/routes/" + page.name + ".json"]$[d := inject(mp)]<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$[html_escape(d.title)] · OpenUSD C++ API</title>
+<meta name="generator" content="Nift">
+<link rel="stylesheet" href="/api/doxygen-awesome.css">
+<link rel="stylesheet" href="/api/api.css">
+</head>
+<body>
+<header class="api-top"><div class="api-top-inner"><a class="api-brand" href="/index.html">OpenUSD</a><span>C++ API</span><nav class="api-links" aria-label="API sections"><a href="/api/annotated.html">Classes</a><a href="/api/namespaces.html">Namespaces</a><a href="/api/files.html">Files</a><a href="/api/modules.html">Modules</a><a href="/api/pages.html">Pages</a><a href="/api/hierarchy.html">Hierarchy</a><a href="/index.html">Guides</a></nav><button class="api-search-open" type="button" data-search-open>Search <kbd>/</kbd></button></div></header>
+<main class="api-main">
+<h1>$[html_escape(d.title)]</h1>
+@if(d.index_type == 'classes'){
+  @for(group : d.items){<h2 id="letter-$[attr_escape(group.letter)]">$[html_escape(group.letter)]</h2><ul class="api-index">@for(it : group.items){<li><a href="$[attr_escape(it.href)]"><code>$[html_escape(it.name)]</code></a> <span class="api-mod">$[html_escape(it.kind)]</span>@if(it.brief){ — $[html_escape(it.brief)]}</li>}</ul>}
+} else {@if(d.index_type == 'hierarchy'){
+  <ul class="api-tree">@for(it : d.items){<li style="padding-left:$[it.depth]rem"><a href="$[attr_escape(it.href)]">$[html_escape(it.name)]</a></li>}</ul>
+} else {
+  <ul class="api-index">@for(it : d.items){<li><a href="$[attr_escape(it.href)]"><code>$[html_escape(it.name)]</code></a> <span class="api-mod">$[html_escape(it.kind)]</span>@if(it.brief){ — $[html_escape(it.brief)]}</li>}</ul>
+}}
+<footer class="api-foot"><p>OpenUSD C++ API · Doxygen XML extraction + Nift templates · TOST 1.0 / Apache-2.0</p></footer>
+</main>
+<div class="nift-search-dialog" id="search-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="nift-search-panel"><div class="nift-search-head"><h2 id="search-title">Search OpenUSD</h2><button class="clean-btn" type="button" data-search-close aria-label="Close search">×</button></div><input id="search-input" class="nift-search-input" type="search" placeholder="Search documentation..." autocomplete="off" aria-label="Search documentation"><div id="search-results" class="nift-search-results"></div><p id="search-status" class="nift-search-status" aria-live="polite"></p></div></div>
+<script src="/api/api-app.js" defer></script>
+<div hidden aria-hidden="true">@content</div>
+</body>
+</html>
