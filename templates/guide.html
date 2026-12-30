@@ -1,0 +1,33 @@
+$[mp := "generated/routes/" + page.name + ".json"]$[d := inject(mp)]<!doctype html>
+<html class="writer-html5" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$[html_escape(d.document_title)]</title>
+<meta name="description" content="$[attr_escape(d.description)]">
+<meta name="generator" content="Nift">
+<link rel="canonical" href="$[attr_escape(d.canonical)]">
+$[d.head_assets]
+</head>
+<body class="wy-body-for-nav">
+<div class="wy-grid-for-nav">
+$[d.sidebar]
+<section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+$[d.topnav]
+<div class="wy-nav-content">
+<div class="rst-content">
+@if(d.breadcrumbs){$[d.breadcrumbs]}
+<div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+<div itemprop="articleBody">
+$[d.body]
+</div>
+</div>
+$[d.footer]
+</div>
+</div>
+</section>
+</div>
+$[d.body_scripts]
+<div hidden aria-hidden="true">@content</div>
+</body>
+</html>
